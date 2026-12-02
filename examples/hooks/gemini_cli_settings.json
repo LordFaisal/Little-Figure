@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "name": "little-figure-thinking",
+            "type": "command",
+            "command": "little-figure-cli.exe hook --agent gemini --event BeforeAgent"
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "little-figure-working",
+            "type": "command",
+            "command": "little-figure-cli.exe hook --agent gemini --event BeforeTool"
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "name": "little-figure-done",
+            "type": "command",
+            "command": "little-figure-cli.exe hook --agent gemini --event AfterAgent"
+          }
+        ]
+      }
+    ]
+  }
+}

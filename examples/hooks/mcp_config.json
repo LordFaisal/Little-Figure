@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "little-figure": {
+      "command": "little-figure-cli.exe",
+      "args": ["mcp"]
+    }
+  }
+}

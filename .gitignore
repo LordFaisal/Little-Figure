@@ -1,0 +1,27 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/little-figure
+dist/
+build/
+
+# Go test & build cache
+*.test
+*.out
+
+# Local runtime state & machine-specific workspace hooks
+.little-figure-state.json
+.agents/hooks.json
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Session handoff notes & local agent worktrees (not part of the repo)
+handoff.md
+.claude/
