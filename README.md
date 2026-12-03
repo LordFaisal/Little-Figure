@@ -64,7 +64,14 @@ The agent instructions live in [`INSTALL_FOR_AGENTS.md`](./INSTALL_FOR_AGENTS.md
 
 ## Quick Start
 
-### 1. Build & Run
+### 1. Download (Prebuilt `.exe`)
+
+Download the latest Windows binaries directly from [**GitHub Releases**](https://github.com/LordFaisal/Little-Figure/releases/latest):
+
+- **`little-figure.exe`** — the desktop companion (double-click to run, no Go installation required)
+- **`little-figure-cli.exe`** — optional CLI tool for hooks, MCP, and `send`
+
+### 2. Or Build from Source
 
 ```powershell
 go build -ldflags="-s -w -H=windowsgui" -o little-figure.exe ./cmd/little-figure
@@ -136,3 +143,9 @@ internal/win32/                 # Pure-Go Win32 UpdateLayeredWindow, physics, in
 internal/agents/                # Local HTTP + file server, live watchers (AGY/Claude/Gemini), hooks, MCP server
 examples/                       # Python demo & hook/MCP config snippets
 ```
+
+---
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see the [`LICENSE`](./LICENSE) file for details.
