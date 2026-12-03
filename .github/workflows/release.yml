@@ -1,0 +1,62 @@
+name: Release Windows Binaries
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build Windows binaries
+        env:
+          CGO_ENABLED: "0"
+          GOOS: windows
+          GOARCH: amd64
+        run: |
+          mkdir -p dist
+          go build -ldflags="-s -w -H=windowsgui" -o dist/little-figure.exe ./cmd/little-figure
+          go build -ldflags="-s -w" -o dist/little-figure-cli.exe ./cmd/little-figure-cli
+          (cd dist && sha256sum little-figure.exe little-figure-cli.exe > SHA256SUMS.txt)
+          ls -lh dist/
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          gh release create "$TAG" \
+            --target "${{ github.sha }}" \
+            --title "Little Figure $TAG" \
+            --notes "## Little Figure $TAG
+
+          Prebuilt 64-bit Windows binaries for **Little Figure**, a lightweight AI agent desktop companion built in pure Go + Win32.
+
+          ### Downloads
+          - **\`little-figure.exe\`** — Desktop companion app (Windows 10/11 64-bit, GUI, no console window). Double-click to run!
+          - **\`little-figure-cli.exe\`** — Optional console CLI for hooks, MCP, \`send\`, and \`install-global\`.
+          - **\`SHA256SUMS.txt\`** — SHA-256 checksums for verifying downloads.
+
+          > **Note:** These executables are unsigned, so Windows SmartScreen may show a warning on first launch. Click **More info → Run anyway**, or build from source with Go 1.27+.
+
+          ### License
+          Licensed under the **GNU General Public License v3.0 (GPL-3.0)**." \
+            dist/little-figure.exe dist/little-figure-cli.exe dist/SHA256SUMS.txt
